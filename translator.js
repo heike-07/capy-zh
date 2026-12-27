@@ -35,7 +35,11 @@
     [/^Jump to message: (.+)$/, '跳转到消息：$1'],
     [/^(.+?) of (.+?) token budget used, (.+)$/, '$1 / $2 词元预算已用，$3'],
     [/^Thread usage, (.+) tokens$/, '线程用量，$1 词元'],
-    [/^([\d.,]+[KMB]?) tokens$/, '$1 词元']
+    [/^([\d.,]+[KMB]?) tokens$/, '$1 词元'],
+    [/^Download (.+)$/, '下载 $1'],
+    [/^(\d+) files$/, '$1 个文件'],
+    [/^Filter to (.+)$/, '筛选为 $1'],
+    [/^(\d+) of (\d+) GB$/, '$1 / $2 GB']
   ];
 
   function pattern(s) {
@@ -45,6 +49,8 @@
     if (m) return m[1] + ' ' + UNIT[m[2].toLowerCase()] + '前';
     m = RE_IN.exec(s);
     if (m) return m[1] + ' ' + UNIT[m[2].toLowerCase()] + '后';
+    m = /^(\d+)([smhd]) ago$/.exec(s);
+    if (m) return m[1] + ({ s: '秒', m: '分钟', h: '小时', d: '天' }[m[2]]) + '前';
     for (var i = 0; i < RE_RULES.length; i++) {
       if (RE_RULES[i][0].test(s)) return s.replace(RE_RULES[i][0], RE_RULES[i][1]);
     }
