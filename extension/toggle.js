@@ -33,7 +33,7 @@
     btn.addEventListener('mouseleave', function () { btn.style.opacity = '.45'; });
 
     function render() {
-      btn.textContent = ns.isEnabled() ? '中文' : 'EN';
+      btn.textContent = (ns.isEnabled() ? '中文' : 'EN') + ' · heike07';
       btn.title = ns.isEnabled() ? '点击切回英文界面' : '点击切换为中文界面';
     }
 
