@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Capy 中文语言包 · 测试页</title>
+  <style>
+    body { font: 14px/1.6 ui-sans-serif, system-ui, sans-serif; padding: 24px; }
+    section { border: 1px solid #ccc; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+    pre { background: #f4f4f4; padding: 8px; }
+  </style>
+</head>
+<body>
+  <section id="nav">
+    <a href="#">Home</a> · <a href="#">Threads</a> · <a href="#">Pull requests</a>
+    · <a href="#">Automations</a> · <a href="#">Drive</a> · <a href="#">Settings</a>
+  </section>
+
+  <section id="buttons">
+    <button>New thread</button>
+    <button>Save</button>
+    <button>Cancel</button>
+    <button>Retry</button>
+    <button title="Copy link">Copy link</button>
+  </section>
+
+  <section id="placeholders">
+    <input placeholder="Search projects" aria-label="Search projects">
+    <textarea placeholder="Leave a comment"></textarea>
+  </section>
+
+  <section id="dynamic"><div id="slot"></div></section>
+
+  <section id="protected">
+    <pre><code>Save Cancel Retry New thread</code></pre>
+    <div class="prose"><p>Yes, I saved the file and retried the task.</p></div>
+  </section>
+
+  <script src="../dictionary.js"></script>
+  <script src="../translator.js"></script>
+  <script>
+    setTimeout(function () {
+      var slot = document.getElementById('slot');
+      var span = document.createElement('span');
+      span.textContent = 'Ready for review';
+      slot.appendChild(span);
+      setTimeout(function () { span.textContent = 'Merged'; }, 50);
+    }, 80);
+  </script>
+</body>
+</html>

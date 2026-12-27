@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Capy 中文语言包",
+  "version": "1.0.0",
+  "description": "把 Capy 网页版界面实时翻译成中文。纯本地运行，不联网、不上传任何数据。",
+  "content_scripts": [
+    {
+      "matches": ["https://capy.ai/*", "https://*.capy.ai/*"],
+      "js": ["dictionary.js", "translator.js", "toggle.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
